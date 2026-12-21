@@ -1,7 +1,6 @@
 locals {
-  subnet_ids_by_az = { for subnet in data.aws_subnet.compute : subnet.availability_zone => subnet.id }
-  vpc_cidrs        = data.aws_vpc.current.cidr_block_associations[*].cidr_block
-
+  subnet_ids_by_az          = { for subnet in data.aws_subnet.compute : subnet.availability_zone => subnet.id }
+  vpc_cidrs                 = data.aws_vpc.current.cidr_block_associations[*].cidr_block
   requested_security_groups = toset(flatten([for instance in values(var.green_instances) : instance.security_groups]))
 
   current_security_groups = {
