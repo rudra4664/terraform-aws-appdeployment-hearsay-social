@@ -2,6 +2,7 @@ module "global" {
   source = "./modules/terraform-aws-global"
   env    = var.env
   lob    = var.lob
+  tf_org = var.tf_org
 
   providers = {
     aws = aws.us-east-1
@@ -21,6 +22,7 @@ module "regional_us_east_1" {
   lob                     = var.lob
   security_group_names    = var.security_group_names
   tags                    = var.tags
+  tf_org                  = var.tf_org
   vpc_access_https_cidrs  = var.vpc_access_https_cidrs[var.env]
 
   providers = {

@@ -2,7 +2,7 @@ module "green_instances" {
   for_each           = var.green_instances
   source             = "app.terraform.io/NYL-Prod/apps-resources/aws//modules/terraform-aws-ec2-instance"
   version            = "1.2.0"
-  tf_org             = "NYL-PROD"
+  tf_org             = var.tf_org
   appid              = var.appid
   env                = var.env
   lob                = var.lob
@@ -17,7 +17,7 @@ module "green_instances" {
   instance = {
     iam_instance_profile = var.instance_profile_name
     instance_type        = each.value.instance_type
-    monitoring           = false
+    monitoring           = each.value.monitoring
     name                 = each.value.name
     strategic_ami_build  = each.value.strategic_ami_build
     strategic_os_type    = each.value.strategic_os_type
@@ -38,7 +38,7 @@ module "security_groups" {
   for_each = local.current_security_groups
   source   = "app.terraform.io/NYL-Prod/apps-resources/aws//modules/terraform-aws-security-group"
   version  = "1.2.0"
-  tf_org   = "NYL-PROD"
+  tf_org   = var.tf_org
   appid    = var.appid
   tags     = var.tags
 

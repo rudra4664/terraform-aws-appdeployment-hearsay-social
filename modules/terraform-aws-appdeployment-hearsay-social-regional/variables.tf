@@ -14,6 +14,7 @@ variable "green_instances" {
   type = map(object({
     availability_zone   = string
     instance_type       = string
+    monitoring          = optional(bool, false)
     name                = string
     root_volume_size    = number
     root_volume_type    = string
@@ -73,4 +74,10 @@ variable "vpc_access_https_cidrs" {
 variable "security_group_names" {
   description = "Security group names by environment and security group key."
   type        = map(map(string))
+}
+
+variable "tf_org" {
+  description = "Terraform Cloud Organisation."
+  type        = string
+  const       = true
 }
