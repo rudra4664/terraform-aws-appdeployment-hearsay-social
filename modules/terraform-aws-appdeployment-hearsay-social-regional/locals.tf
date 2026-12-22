@@ -1,6 +1,7 @@
 locals {
-  subnet_ids_by_az          = { for subnet in data.aws_subnet.compute : subnet.availability_zone => subnet.id }
-  vpc_cidrs                 = data.aws_vpc.current.cidr_block_associations[*].cidr_block
+  subnet_ids_by_az = { for subnet in data.aws_subnet.compute : subnet.availability_zone => subnet.id }
+  vpc_cidrs        = data.aws_vpc.current.cidr_block_associations[*].cidr_block
+
   requested_security_groups = toset(flatten([for instance in values(var.green_instances) : instance.security_groups]))
 
   current_security_groups = {
@@ -102,23 +103,6 @@ locals {
     "10.73.36.33/32",
   ]
 
-  additional_cyberark_rdp_cidrs = contains(["dev", "qa", "stage", "test"], var.env) ? [
-    "10.6.86.193/32",
-    "10.6.86.199/32",
-    "10.6.94.135/32",
-    "10.6.95.41/32",
-    "10.6.95.42/32",
-    "10.6.95.44/32",
-    "10.6.95.62/32",
-    "10.7.80.12/32",
-    "10.7.87.131/32",
-    "10.7.94.254/32",
-    "10.7.95.15/32",
-    "10.7.95.16/32",
-    "10.7.95.18/32",
-    "10.7.95.22/32",
-  ] : []
-
   shared_cidrs = [
     "10.0.0.0/8",
   ]
@@ -191,7 +175,7 @@ locals {
       from_port   = 3389
       to_port     = 3389
       description = "RDP from the configured CyberArk RDP CIDRs"
-      cidrs       = concat(local.cyberark_rdp_cidrs, local.additional_cyberark_rdp_cidrs)
+      cidrs       = local.cyberark_rdp_cidrs
     }
 
     rpc = {
