@@ -1,6 +1,6 @@
 # APP-870 Terraform Cloud workspace variables
 
-Use this guide with the Hearsay Social coding standards alignment branch starting at commit `27b236f`. In each Terraform Cloud workspace, open **Variables → Terraform variables** and set the following values, preserving any existing intentional workspace overrides.
+Use this guide with the Hearsay Social coding standards alignment branch based on the uploaded client revision `1826560`. In each Terraform Cloud workspace, open **Variables → Terraform variables** and set the following values, preserving any existing intentional workspace overrides.
 
 ## Required variables
 

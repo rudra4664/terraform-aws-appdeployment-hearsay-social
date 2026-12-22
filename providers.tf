@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.15"
+  required_version = ">= 1.15.1"
 
   required_providers {
     aws = {
@@ -9,7 +9,6 @@ terraform {
   }
 }
 
-# tflint-ignore: terraform_unused_declarations
 provider "aws" {
   alias  = "us-east-1"
   region = "us-east-1"
