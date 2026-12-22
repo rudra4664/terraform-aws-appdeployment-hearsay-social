@@ -4,5 +4,5 @@ module "cloud_migration_green_instance_profile" {
   tf_org  = var.tf_org
   lob     = var.lob
   env     = var.env
-  name    = "cloud-migration-green"
+  name    = "CloudMigrationGreen"
 }
