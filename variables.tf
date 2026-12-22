@@ -1,6 +1,7 @@
 variable "appid" {
   description = "Application ID governance tag. Must begin with APP-."
   type        = string
+  default     = "APP-870"
 }
 
 variable "env" {
@@ -14,7 +15,6 @@ variable "green_instances" {
   type = map(map(object({
     availability_zone   = string
     instance_type       = string
-    monitoring          = optional(bool, false)
     name                = string
     root_volume_size    = number
     root_volume_type    = string
@@ -37,7 +37,6 @@ variable "green_instances" {
       ap31d0163 = {
         availability_zone   = "us-east-1a"
         instance_type       = "t3.medium"
-        monitoring          = false
         name                = "ap31d0163-green"
         root_volume_size    = 75
         root_volume_type    = "gp3"
@@ -49,7 +48,7 @@ variable "green_instances" {
           sdb = {
             device_name = "/dev/sdb"
             size        = 150
-            snapshot_id = "snap-0f67042cbdd7a88ff"
+            snapshot_id = "snap-0e4d18482ff0aafc3"
             type        = "gp3"
           }
         }
@@ -60,7 +59,6 @@ variable "green_instances" {
       ap31m0072 = {
         availability_zone   = "us-east-1a"
         instance_type       = "m5.large"
-        monitoring          = false
         name                = "ap31m0072-green"
         root_volume_size    = 95
         root_volume_type    = "gp3"
@@ -72,7 +70,7 @@ variable "green_instances" {
           sdb = {
             device_name = "/dev/sdb"
             size        = 150
-            snapshot_id = "snap-07170e3747f65f0e1"
+            snapshot_id = "snap-08cfda36e809c211d"
             type        = "gp3"
           }
         }
@@ -83,7 +81,6 @@ variable "green_instances" {
       ap31p0252 = {
         availability_zone   = "us-east-1a"
         instance_type       = "m5.large"
-        monitoring          = false
         name                = "ap31p0252-green"
         root_volume_size    = 75
         root_volume_type    = "gp3"
@@ -109,8 +106,7 @@ variable "hearsay_cidrs" {
   type        = map(set(string))
 
   default = {
-    stage = []
-    qa    = []
+    qa = []
 
     dev = [
       "10.13.13.10/32",
@@ -217,10 +213,9 @@ variable "hearsay_cidrs_2" {
   type        = map(set(string))
 
   default = {
-    stage = []
-    dev   = ["10.41.32.26/32"]
-    qa    = ["10.186.19.0/24", "10.41.24.47/32"]
-    prod  = []
+    dev  = ["10.41.32.26/32"]
+    qa   = ["10.186.19.0/24", "10.41.24.47/32"]
+    prod = []
   }
 }
 
@@ -229,10 +224,9 @@ variable "hearsay_winrm_cidrs" {
   type        = map(set(string))
 
   default = {
-    stage = []
-    dev   = ["10.41.32.26/32"]
-    qa    = ["10.186.19.0/24", "10.41.24.47/32"]
-    prod  = ["10.186.19.0/24", "10.234.46.0/23"]
+    dev  = ["10.41.32.26/32"]
+    qa   = ["10.186.19.0/24", "10.41.24.47/32"]
+    prod = ["10.186.19.0/24", "10.234.46.0/23"]
   }
 }
 
@@ -241,16 +235,16 @@ variable "hearsay_winrm_tls_cidrs" {
   type        = map(set(string))
 
   default = {
-    stage = []
-    dev   = ["10.41.32.26/32"]
-    qa    = ["10.186.19.0/24", "10.41.24.47/32"]
-    prod  = ["10.186.19.0/24"]
+    dev  = ["10.41.32.26/32"]
+    qa   = ["10.186.19.0/24", "10.41.24.47/32"]
+    prod = ["10.186.19.0/24"]
   }
 }
 
 variable "lob" {
   description = "Line of Business."
   type        = string
+  default     = "clientprosvs"
 }
 
 variable "tags" {
@@ -263,10 +257,9 @@ variable "vpc_access_https_cidrs" {
   type        = map(set(string))
 
   default = {
-    stage = []
-    dev   = ["10.233.46.0/23"]
-    qa    = []
-    prod  = []
+    dev  = ["10.233.46.0/23"]
+    qa   = []
+    prod = []
   }
 }
 
@@ -275,7 +268,6 @@ variable "security_group_names" {
   type        = map(map(string))
 
   default = {
-    stage = {}
     dev = {
       cyberark_instance_access = "clientprosvs-cyberark-instance-access-sg-green"
       hearsay_instance_access  = "clientprosvs-hearsay-instance-access-sg"
@@ -300,11 +292,4 @@ variable "security_group_names" {
       vpc_access               = "clientprosvs-vpc-access-sg-green"
     }
   }
-}
-
-variable "tf_org" {
-  description = "Terraform Cloud Organisation."
-  type        = string
-  const       = true
-  default     = "NYL-PROD"
 }
