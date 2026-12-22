@@ -15,6 +15,82 @@ The STAGE entries in the Terraform configuration are empty placeholders. STAGE r
 
 The newly required workspace inputs are `appid` and `lob`. Their values above are the previous Terraform defaults. The `env` and `tags` inputs were already required.
 
+## HCL examples by environment
+
+The following examples show the required root variables in Terraform HCL. In Terraform Cloud, enter each variable separately under **Terraform variables**. Enter the three string values without quotation marks when HCL is disabled. Enable HCL for the `tags` variable and enter the existing workspace tag map, including its additional approved keys.
+
+### DEV
+
+```hcl
+appid = "APP-870"
+lob   = "clientprosvs"
+env   = "dev"
+```
+
+Example `tags` value, if these tag keys are already used in DEV.
+
+```hcl
+{
+  env     = "dev"
+  app_env = "dev"
+  lob     = "clientprosvs"
+}
+```
+
+### QA
+
+```hcl
+appid = "APP-870"
+lob   = "clientprosvs"
+env   = "qa"
+```
+
+Example `tags` value, if these tag keys are already used in QA.
+
+```hcl
+{
+  env     = "qa"
+  app_env = "qa"
+  lob     = "clientprosvs"
+}
+```
+
+### PROD
+
+```hcl
+appid = "APP-870"
+lob   = "clientprosvs"
+env   = "prod"
+```
+
+Example `tags` value, if these tag keys are already used in PROD.
+
+```hcl
+{
+  env     = "prod"
+  app_env = "prod"
+  lob     = "clientprosvs"
+}
+```
+
+### STAGE
+
+```hcl
+appid = "APP-870"
+lob   = "clientprosvs"
+env   = "stage"
+```
+
+STAGE remains a deployment placeholder. Confirm its tags and deployment inputs before using this configuration.
+
+### Optional Terraform Cloud organization
+
+The code already supplies the following default.
+
+```hcl
+tf_org = "NYL-PROD"
+```
+
 ## Tags
 
 Set `tags` as a Terraform variable with **HCL enabled**. Retain the existing map for each corresponding environment, including its application, migration and operational tags. The current Hearsay code has no default tag map and the actual client workspace values have not been supplied for this guide.
