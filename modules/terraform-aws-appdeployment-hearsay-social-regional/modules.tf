@@ -1,7 +1,7 @@
 module "green_instances" {
   for_each           = var.green_instances
   source             = "app.terraform.io/NYL-Prod/apps-resources/aws//modules/terraform-aws-ec2-instance"
-  version            = "1.2.0"
+  version            = "1.2.8"
   tf_org             = var.tf_org
   appid              = var.appid
   env                = var.env
@@ -37,7 +37,7 @@ module "green_instances" {
 module "security_groups" {
   for_each = local.current_security_groups
   source   = "app.terraform.io/NYL-Prod/apps-resources/aws//modules/terraform-aws-security-group"
-  version  = "1.2.0"
+  version  = "1.2.8"
   tf_org   = var.tf_org
   appid    = var.appid
   tags     = var.tags
