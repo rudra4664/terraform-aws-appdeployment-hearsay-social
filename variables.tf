@@ -276,6 +276,7 @@ variable "security_group_names" {
 
   default = {
     stage = {}
+
     dev = {
       cyberark_instance_access = "clientprosvs-cyberark-instance-access-sg-green"
       hearsay_instance_access  = "clientprosvs-hearsay-instance-access-sg"
