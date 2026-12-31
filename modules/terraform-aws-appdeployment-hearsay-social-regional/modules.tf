@@ -50,3 +50,20 @@ module "security_groups" {
     egress      = each.value.egress
   }
 }
+
+module "security_groups_prefixed" {
+  for_each = local.current_security_groups
+  source   = "app.terraform.io/NYL-Prod/apps-resources/aws//modules/terraform-aws-security-group"
+  version  = "1.2.8"
+  tf_org   = var.tf_org
+  appid    = var.appid
+  tags     = var.tags
+
+  security_group = {
+    name_prefix = var.security_group_name_prefixes[var.env][each.key]
+    description = each.value.description
+    vpc_id      = data.aws_vpc.current.id
+    ingress     = each.value.ingress
+    egress      = each.value.egress
+  }
+}

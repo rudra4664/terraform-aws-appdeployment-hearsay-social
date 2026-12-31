@@ -309,3 +309,36 @@ variable "tf_org" {
   const       = true
   default     = "NYL-PROD"
 }
+
+variable "security_group_name_prefixes" {
+  description = "Security group name prefixes by environment and security group key."
+  type        = map(map(string))
+
+  default = {
+    stage = {}
+
+    dev = {
+      cyberark_instance_access = "hearsay-cyberark-instance-access-sg-"
+      hearsay_instance_access  = "hearsay-instance-access-sg-"
+      onprem_win_access        = "hearsay-onprem-win-access-sg-"
+      outbound_access          = "hearsay-outbound-access-sg-"
+      vpc_access               = "hearsay-vpc-access-sg-"
+    }
+
+    qa = {
+      cyberark_instance_access = "hearsay-cyberark-instance-access-sg-"
+      hearsay_instance_access  = "hearsay-instance-access-sg-"
+      onprem_win_access        = "hearsay-onprem-win-access-sg-"
+      outbound_access          = "hearsay-outbound-access-sg-"
+      vpc_access               = "hearsay-vpc-access-sg-"
+    }
+
+    prod = {
+      cyberark_instance_access = "hearsay-cyberark-instance-access-sg-"
+      hearsay_instance_access  = "hearsay-instance-access-sg-"
+      onprem_win_access        = "hearsay-onprem-win-access-sg-"
+      outbound_access          = "hearsay-outbound-access-sg-"
+      vpc_access               = "hearsay-vpc-access-sg-"
+    }
+  }
+}

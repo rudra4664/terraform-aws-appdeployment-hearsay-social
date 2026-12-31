@@ -81,3 +81,8 @@ variable "tf_org" {
   type        = string
   const       = true
 }
+
+variable "security_group_name_prefixes" {
+  description = "Security group name prefixes by environment and security group key."
+  type        = map(map(string))
+}
