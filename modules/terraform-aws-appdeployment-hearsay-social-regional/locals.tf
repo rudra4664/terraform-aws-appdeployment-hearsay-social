@@ -9,7 +9,7 @@ locals {
   }
 
   security_group_ids = {
-    for key, group in module.security_groups : key => group.resources.aws_security_group.id
+    for key, group in module.security_groups_prefixed : key => group.resources.aws_security_group.id
   }
 
   security_groups = {
