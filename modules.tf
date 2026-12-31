@@ -20,7 +20,6 @@ module "regional_us_east_1" {
   hearsay_winrm_tls_cidrs      = var.hearsay_winrm_tls_cidrs[var.env]
   instance_profile_name        = module.global.instance_profile_name
   lob                          = var.lob
-  security_group_names         = var.security_group_names
   security_group_name_prefixes = var.security_group_name_prefixes
   tags                         = var.tags
   tf_org                       = var.tf_org

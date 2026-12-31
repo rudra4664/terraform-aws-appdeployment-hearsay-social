@@ -113,7 +113,7 @@ The AWS provider sets the `appid` tag from the root variable. The EC2 module cal
 |---|---|
 | `tf_org` | NYL-PROD. Constant input available during Terraform initialization. |
 | `green_instances` | Existing per-environment instance configuration, including monitoring defaulting to false. |
-| `security_group_names` | Existing fixed security group names by environment. |
+| `security_group_name_prefixes` | Existing security group name prefixes by environment. |
 | `hearsay_cidrs` | Existing Hearsay source CIDRs by environment. |
 | `hearsay_cidrs_2` | Existing secondary Hearsay CIDRs by environment. |
 | `hearsay_winrm_cidrs` | Existing WinRM source CIDRs by environment. |
